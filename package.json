@@ -1,0 +1,23 @@
+{
+  "name": "green-lotus-ventures",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "next": "16.2.10",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "resend": "3.5.0",
+    "stripe": "16.8.0"
+  },
+  "devDependencies": {
+    "autoprefixer": "10.4.19",
+    "postcss": "8.5.16",
+    "tailwindcss": "3.4.6"
+  }
+}
