@@ -1,8 +1,7 @@
 # Green Lotus Ventures — site template
 
 A credibility-building marketing site: landing page, services & pricing,
-case studies, contact/intake form, and Stripe checkout for collecting
-deposits/payments. Built with Next.js (App Router) + Tailwind CSS, deploys
+case studies, and contact/intake form. Built with Next.js (App Router) + Tailwind CSS, deploys
 free on Vercel.
 
 **This is a working draft, not final.** Placeholder branding and placeholder
@@ -34,7 +33,6 @@ Open http://localhost:3000
 
 | Variable | Required for | Where to get it |
 |---|---|---|
-| `STRIPE_SECRET_KEY` | Checkout/payment button | dashboard.stripe.com → Developers → API keys |
 | `RESEND_API_KEY` | Contact form emails | resend.com (free tier: 3,000 emails/mo) |
 | `CONTACT_TO_EMAIL` | Contact form emails | Your own inbox address |
 
@@ -42,14 +40,9 @@ Without `RESEND_API_KEY`/`CONTACT_TO_EMAIL` set, contact form submissions
 are logged to the server console instead of emailed — the form still works,
 it just won't notify you until those are configured.
 
-### On Stripe: checkout vs. invoicing
+### Payments
 
-This template wires up **Stripe Checkout** (`/api/create-checkout-session`) —
-good for a "pay a deposit" or "pay in full" button tied to a service price.
-For actual itemized invoices with net-30 terms, PDF delivery, and automatic
-reminders, use **Stripe's own Invoicing feature** directly from the Stripe
-Dashboard — no code needed, and it's a better fit than a custom-built
-invoicing UI for a solo consultancy.
+The custom Stripe checkout route was removed for security: it let anyone create checkout pages for arbitrary names and amounts. Don't re-add it until it uses fixed-price Stripe Prices (server-side price IDs only). In the meantime, **Stripe Payment Links** or **Stripe Invoicing** from the Stripe Dashboard need no code.
 
 ## Deploying to Vercel (free tier)
 
@@ -81,7 +74,6 @@ app/
   case-studies/page.js    # Case studies (placeholders — see above)
   contact/page.js         # Contact/intake form
   api/contact/route.js               # Form submission handler
-  api/create-checkout-session/route.js   # Stripe Checkout
 components/
   Nav.js, Footer.js
 ```
